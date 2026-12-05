@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Dispatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #d8d8ce; --paper2: #cbcbc0; --ink: #1d1d1a; --sub: #56564f;
+  --spot: #22398b; --spot-soft: rgba(34,57,139,.30); --on-spot: #fff;
+  --display: "Zen Antique", "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --text: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #15161b; --paper2: #1d1e26; --ink: #e7e4d8; --sub: #a9a79a;
+    --spot: #93a8ff; --spot-soft: rgba(147,168,255,.28); --on-spot: #15161b;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #15161b; --paper2: #1d1e26; --ink: #e7e4d8; --sub: #a9a79a;
+  --spot: #93a8ff; --spot-soft: rgba(147,168,255,.28); --on-spot: #15161b;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; counter-reset: men; color: var(--ink);
+  font-family: var(--text); font-size: 15px; line-height: 1.8;
+  background-color: var(--paper);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 10%, transparent) .7px, transparent .9px);
+  background-size: 4px 4px;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--spot); outline-offset: 2px; }
+.paper { max-width: 1180px; margin: 0 auto; padding: 16px 18px 40px; }
+
+/* ===== 題字 ===== */
+.masthead {
+  display: grid; grid-template-columns: 96px 1fr 132px;
+  border-top: 6px solid var(--ink); border-bottom: 2px solid var(--ink); background: var(--paper2);
+}
+.mh-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px 6px; border-right: 1px solid var(--ink); }
+.mh-side .tate { writing-mode: vertical-rl; font-family: var(--display); font-size: 30px; letter-spacing: .3em; line-height: 1; }
+.mh-side .issue { width: 100%; padding-top: 6px; border-top: 1px solid var(--ink); text-align: center; font-family: var(--display); font-size: 14px; }
+.mh-title { min-width: 0; padding: 8px 12px 10px; text-align: center; }
+.mh-title .kicker { margin: 0; font-family: var(--display); font-size: 12px; letter-spacing: .5em; color: var(--spot); }
+.mh-title h1 {
+  margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.05;
+  font-size: clamp(38px, 8.4vw, 96px); text-shadow: 3px 3px 0 var(--spot-soft);
+}
+.mh-title .sub { margin: 4px 0 0; font-size: 13px; letter-spacing: .3em; color: var(--sub); }
+.mh-date { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 6px; border-left: 1px solid var(--ink); font-family: var(--display); line-height: 1.2; }
+.mh-date .ym { font-size: 13px; letter-spacing: .1em; }
+.mh-date .d { font-size: 58px; line-height: 1; color: var(--spot); }
+.mh-date .w { margin-top: 4px; padding-top: 3px; border-top: 1px solid var(--ink); font-size: 14px; letter-spacing: .2em; }
+
+/* ===== 号外 ===== */
+.urgent { display: flex; margin: 14px 0 0; border: 3px solid var(--ink); background: repeating-linear-gradient(135deg, transparent 0 9px, var(--spot-soft) 9px 10px); }
+.urgent .tag { writing-mode: vertical-rl; padding: 8px 9px; background: var(--spot); color: var(--on-spot); font-family: var(--display); font-size: 24px; letter-spacing: .2em; }
+.urgent .body { flex: 1; padding: 8px 14px; background: color-mix(in srgb, var(--paper) 88%, transparent); }
+.urgent h2 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 20px; }
+.urgent ul { margin: 0; padding-left: 1.2em; }
+.urgent li { margin-bottom: 4px; }
+
+/* ===== 紙面の骨格 ===== */
+.main { margin-top: 18px; }
+.men { margin: 0 0 26px; }
+.men-head { display: flex; align-items: stretch; margin: 0 0 10px; background: var(--ink); color: var(--paper); font-family: var(--display); font-weight: 400; }
+.men-head .no { display: grid; place-items: center; margin-right: -6px; padding: 4px 18px 4px 12px; background: var(--spot); color: var(--on-spot); font-size: 15px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+.men-head .no::before { counter-increment: men; content: "第" counter(men) "面"; }
+.men-head .ttl { padding: 4px 14px; font-size: 22px; letter-spacing: .12em; }
+.men-head .en { align-self: center; margin-left: auto; padding-right: 12px; font-family: var(--text); font-size: 11px; letter-spacing: .3em; opacity: .85; }
+.cols { column-count: 2; column-gap: 30px; column-rule: 1px dotted var(--sub); }
+
+/* ===== 記事 ===== */
+.story { break-inside: avoid; container-type: inline-size; padding: 10px 0 14px; border-bottom: 1px dotted var(--sub); }
+.story.top { column-span: all; padding: 8px 0 16px; border-bottom: 3px double var(--ink); }
+.story.top::before { content: "トップ記事"; display: inline-block; margin-bottom: 6px; padding: 0 9px; background: var(--ink); color: var(--paper); font-family: var(--display); font-size: 11px; letter-spacing: .25em; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0 0 3px; font-family: var(--display); font-size: 12px; }
+.cat { display: inline-block; padding: 0 7px; border: 1px solid var(--spot); color: var(--spot); font-size: 11px; letter-spacing: .14em; }
+.meta a { color: var(--sub); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.hd {
+  margin: 0 0 6px; font-family: var(--display); font-weight: 400; line-height: 1.3;
+  font-size: clamp(18px, 7.2cqi, 26px); text-shadow: 1.5px 1.5px 0 var(--spot-soft);
+  text-wrap: balance; word-break: auto-phrase;
+}
+.hd.l { font-size: clamp(26px, 5.2cqi, 44px); line-height: 1.22; text-shadow: 2px 2px 0 var(--spot-soft); }
+.hd.s { font-size: clamp(16px, 5.8cqi, 20px); }
+.hd a { text-decoration: none; }
+.hd a:hover { text-decoration: underline; text-decoration-color: var(--spot); }
+.story p { margin: 0 0 6px; text-align: justify; font-size: 14.5px; line-height: 1.85; }
+.story strong { font-weight: 900; }
+.story em { font-style: normal; border-bottom: 1px solid var(--spot); }
+.story code { font-family: inherit; padding: 0 3px; background: var(--spot-soft); }
+.story figure { margin: 0 0 8px; }
+.story figure img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); filter: grayscale(1) contrast(1.12); }
+.story figcaption { margin-top: 3px; font-size: 11.5px; color: var(--sub); }
+.more { display: inline-block; padding: 0 9px; border: 1px solid var(--spot); color: var(--spot); font-family: var(--display); font-size: 12px; text-decoration: none; }
+.more:hover { background: var(--spot); color: var(--on-spot); }
+.more::before { content: "\25B6\00a0"; font-size: 9px; }
+
+/* ===== 下の欄 ===== */
+.bottom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; align-items: start; margin-top: 8px; padding-top: 22px; border-top: 3px double var(--ink); }
+.side-box { padding: 0 12px 12px; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; background: color-mix(in srgb, var(--paper2) 55%, transparent); }
+.side-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 -12px 10px; padding: 4px 12px; background: var(--ink); color: var(--paper); font-family: var(--display); font-weight: 400; font-size: 15px; letter-spacing: .2em; }
+.side-head small { font-family: var(--text); font-size: 10px; letter-spacing: .3em; opacity: .85; }
+.bottom .story { padding: 0; border: 0; }
+.bottom .quote { grid-column: 1 / -1; }
+.bottom .solo { grid-column: 1 / -1; width: 100%; max-width: 680px; justify-self: center; }
+.quote { padding-bottom: 14px; }
+.quote .quote-body { max-width: 860px; margin: 12px auto 10px; text-align: center; }
+.quote blockquote { margin: 0; font-family: var(--display); font-size: clamp(22px, 3.4vw, 36px); line-height: 1.7; letter-spacing: .06em; text-shadow: 2px 2px 0 var(--spot-soft); text-wrap: balance; }
+.quote blockquote::before { content: "\300C"; }
+.quote blockquote::after { content: "\300D"; }
+.quote .who { margin: 10px 0 0; font-family: var(--display); font-size: clamp(20px, 2.4vw, 28px); letter-spacing: .3em; color: var(--spot); }
+.quote .who::before { content: "\2015\00a0"; }
+.quote .bio { max-width: 860px; margin: 6px auto 12px; font-size: 14px; line-height: 1.9; text-align: left; }
+.quote .bio .cat { margin-right: 8px; }
+.quote .src { margin: 0 auto; max-width: 860px; padding-top: 8px; border-top: 1px dotted var(--sub); text-align: center; font-size: 12px; line-height: 1.7; color: var(--sub); }
+
+.okuzuke { margin-top: 24px; padding-top: 10px; border-top: 6px solid var(--ink); text-align: center; font-size: 12px; color: var(--sub); }
+.okuzuke p { margin: 0 0 2px; }
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 920px) {
+  .bottom { grid-template-columns: 1fr 1fr; }
+  .bottom .quote { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .paper { padding: 12px 12px 32px; }
+  .masthead { grid-template-columns: 64px 1fr; }
+  .mh-side .tate { font-size: 22px; }
+  .mh-date { grid-column: 1 / -1; flex-direction: row; gap: 10px; border-left: 0; border-top: 1px solid var(--ink); }
+  .mh-date .d { font-size: 34px; }
+  .mh-date .w { margin: 0; padding: 0 0 0 10px; border-top: 0; border-left: 1px solid var(--ink); }
+  .cols { column-count: 1; }
+  .bottom { grid-template-columns: 1fr; }
+  .story p { text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <header class="masthead">
+    <div class="mh-side">
+      <span class="tate">日刊</span>
+      <span class="issue">第78号</span>
+    </div>
+    <div class="mh-title">
+      <p class="kicker">TECH &amp; LIFE</p>
+      <h1>Daily Dispatch</h1>
+      <p class="sub">技術と暮らしのニュース</p>
+    </div>
+    <div class="mh-date">
+      <span class="ym">2026年12月</span>
+      <span class="d">6</span>
+      <span class="w">日曜日</span>
+    </div>
+  </header>
+
+  <main class="main">
+
+      <section class="men">
+        <h2 class="men-head"><span class="no"></span><span class="ttl">AI</span><span class="en">AI NEWS &amp; AI USE</span></h2>
+        <div class="cols">
+          <article class="story top">
+            <p class="meta"><span class="cat">AI</span><a href="https://news.ycombinator.com/item?id=50769342" target="_blank" rel="noopener noreferrer">Hacker News · 20h, 251p, 155 comments</a></p>
+            <h3 class="hd l"><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" rel="noopener noreferrer">OpenAI「滑らかな4次元ポアンカレ予想は偽」とするプレプリントを公開　Khovanov理論でエキゾチックな4次元球面を検出</a></h3>
+            <p>トポロジー最大級の未解決問題に、著者名を<strong>OpenAI</strong>とだけ記した約175ページの論文が反証を主張しました。<em>skein lasagna module</em>という<strong>Khovanov</strong>ホモロジー由来の道具で、標準的な4次元球面とは異なる滑らかな構造を持つ球面を構成したという内容です。査読前で検証はこれからですが、本当なら「AIが数学の研究者になる」段階に入ったことを示す一件で、10月の3つの証明発表に続く動きとして要注目です。</p>
+            <p><a class="more" href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI</span><a href="https://news.ycombinator.com/item?id=50755448" target="_blank" rel="noopener noreferrer">Hacker News · 44h, 1010p, 246 comments</a></p>
+            <h3 class="hd"><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer">「Qwen4-35B-A3B」公開　動くのは3B分だけ、100万トークン文脈で画像も読むApache 2.0モデル</a></h3>
+            <figure><img src="https://cdn-thumbnails.huggingface.co/social-thumbnails/models/Qwen/Qwen4-35B-A3B.png" alt=""><figcaption>画像:Hugging Face</figcaption></figure>
+            <p>総35Bのうち推論時に使うのは約3Bという<strong>MoE</strong>構成で、思考の深さを4段階で切り替えられます。<strong>Ollama</strong>や<strong>llama.cpp</strong>にも対応し、手元のマシンで長い仕様書やリポジトリを丸ごと読ませる用途の現実的な選択肢になりそうです。商用利用しやすいライセンスなのも大きな点です。</p>
+            <p><a class="more" href="https://huggingface.co/Qwen/Qwen4-35B-A3B" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI</span><a href="https://news.ycombinator.com/item?id=50767641" target="_blank" rel="noopener noreferrer">Hacker News · 24h, 213p, 179 comments</a></p>
+            <h3 class="hd"><a href="https://www.cbsnews.com/news/nvidia-delays-sec-quarterly-report-material-weaknesses-internal-controls-jensen-huang/" target="_blank" rel="noopener noreferrer">NVIDIA、四半期報告書の提出を延期　内部統制に「重大な不備」、経営陣の通報処理が不十分</a></h3>
+            <p>上院でチップの中国流出を認めた翌日、<strong>NVIDIA</strong>は経営陣の関係の届け出や内部通報の扱いに問題があったとしてSECへの提出を遅らせました。過去の報告書の統制評価も「依拠すべきでない」としており、AIインフラの中心企業のガバナンスが市場全体のリスク要因になりつつあります。</p>
+            <p><a class="more" href="https://www.cbsnews.com/news/nvidia-delays-sec-quarterly-report-material-weaknesses-internal-controls-jensen-huang/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI</span><a href="https://b.hatena.ne.jp/entry/s/www.itmedia.co.jp/news/article/2612/05/2000003748/" target="_blank" rel="noopener noreferrer">はてなブックマーク · 146 users</a></p>
+            <h3 class="hd s"><a href="https://www.itmedia.co.jp/news/article/2612/05/2000003748/" target="_blank" rel="noopener noreferrer">YouTube、完全AI生成の楽曲をサブスク収益の分配から外す　歌声の模倣を見つける検出ツールも</a></h3>
+            <p>配信は禁止せず、お金の流れとおすすめ表示で人間の作り手を優遇する方針です。プラットフォームが「AI製かどうか」を収益の線引きに使い始めたことは、音楽以外のコンテンツやアプリストアにも波及しうる前例になります。</p>
+            <p><a class="more" href="https://www.itmedia.co.jp/news/article/2612/05/2000003748/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI USE</span><a href="https://b.hatena.ne.jp/entry/s/www.techno-edge.net/article/2026/12/04/5897.html" target="_blank" rel="noopener noreferrer">はてなブックマーク · 315 users</a></p>
+            <h3 class="hd"><a href="https://www.techno-edge.net/article/2026/12/04/5897.html" target="_blank" rel="noopener noreferrer">エージェントの限界は「頼む側の野心」で決まる　見積もりを30で割り、失敗は「IMPOSSIBLE.md」に残す</a></h3>
+            <p><strong>Anthropic</strong>の<strong>Addy Osmani</strong>氏の論考を整理した記事です。2倍・5倍・10倍と目標を上げるごとにボトルネックが「レビュー→調整→検証→判断」と移るという表と、<em>リバート率</em>を計器にして検証が追いつく範囲で野心を上げる手順は、そのまま自分のチームの現在地の診断に使えます。</p>
+            <p><a class="more" href="https://www.techno-edge.net/article/2026/12/04/5897.html" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI USE</span><a href="https://b.hatena.ne.jp/entry/s/zenn.dev/finatext/articles/5f8e8dc8a4bc41" target="_blank" rel="noopener noreferrer">はてなブックマーク · 289 users</a></p>
+            <h3 class="hd"><a href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41" target="_blank" rel="noopener noreferrer">コーディングエージェントのハーネスは自作せよ　プロンプトは手書き、効かない仕組みは定期的に捨てる</a></h3>
+            <p><strong>Nowcast</strong>のCTOが、リポジトリごとの設定から汎用部分を切り出し、小さく保つ運用を紹介しています。過去セッションを見返して効果のないスキルやルールを削るという「引き算」の発想は、<em>CLAUDE.md</em>やスキルが肥大化しがちな人ほど参考になります。</p>
+            <p><a class="more" href="https://zenn.dev/finatext/articles/5f8e8dc8a4bc41" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="men">
+        <h2 class="men-head"><span class="no"></span><span class="ttl">ITニュース</span><span class="en">IT NEWS</span></h2>
+        <div class="cols">
+          <article class="story top">
+            <p class="meta"><span class="cat">IT</span><a href="https://news.ycombinator.com/item?id=50764602" target="_blank" rel="noopener noreferrer">Hacker News · 28h, 240p, 172 comments</a></p>
+            <h3 class="hd l"><a href="https://blog.thunderbird.net/2026/12/our-next-chapter-thunderbird-technologies-corporation/" target="_blank" rel="noopener noreferrer">Thunderbirdの運営会社、「Thunderbird Technologies」に改称　メールソフトから、プライバシー重視のツール群へ</a></h3>
+            <p>Mozilla財団の子会社<strong>MZLA</strong>が社名を変え、Android版やメールサービス<strong>Thundermail</strong>、暗号化ファイル共有<strong>Send</strong>などを束ねるブランドとして打ち出しました。寄付頼みだったOSSが、自前のサービスで稼ぐ会社へ舵を切る姿を示すもので、GmailやOutlookに代わる選択肢として育つかが見どころです。</p>
+            <p><a class="more" href="https://blog.thunderbird.net/2026/12/our-next-chapter-thunderbird-technologies-corporation/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">IT</span><a href="https://news.ycombinator.com/item?id=50773224" target="_blank" rel="noopener noreferrer">Hacker News · 9h, 195p, 194 comments</a></p>
+            <h3 class="hd"><a href="https://github.com/eslint/eslint/discussions/21626" target="_blank" rel="noopener noreferrer">「なぜESLintをRustで書き直さないのか」　メンテナーが答えた、ボランティア体制とプラグイン資産の現実</a></h3>
+            <p><strong>Nicholas Zakas</strong>氏は、遅さの原因は言語ではなく最適化の外れやGCだとし、JavaScriptのまま走査処理を改善して9〜10%速くした例を挙げました。Rust製ツールが続々と出るなかで、書き直しのコストと、既存エコシステムを守る価値をどう比べるかの判断材料になります。</p>
+            <p><a class="more" href="https://github.com/eslint/eslint/discussions/21626" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">IT</span><a href="https://b.hatena.ne.jp/entry/s/pc.watch.impress.co.jp/docs/news/2162097.html" target="_blank" rel="noopener noreferrer">はてなブックマーク · 13 users</a></p>
+            <h3 class="hd s"><a href="https://pc.watch.impress.co.jp/docs/news/2162097.html" target="_blank" rel="noopener noreferrer">古いCD/DVD書き込みソフトのドライバでWindows 11が起動不能に　Microsoftが回避策を公開</a></h3>
+            <p>昔の<strong>Photoshop Elements</strong>や<strong>Roxio</strong>製品と一緒に入った<em>PxHlpa64.sys</em>が、VBS有効の環境で10月末以降の更新と衝突します。家族のPCや検証機に古いソフトが残っていないか、更新前に一度確認しておくと安心です。</p>
+            <p><a class="more" href="https://pc.watch.impress.co.jp/docs/news/2162097.html" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="men">
+        <h2 class="men-head"><span class="no"></span><span class="ttl">セキュリティ</span><span class="en">SECURITY</span></h2>
+        <div class="cols">
+          <article class="story top">
+            <p class="meta"><span class="cat">SECURITY</span><a href="https://news.ycombinator.com/item?id=50775641" target="_blank" rel="noopener noreferrer">Hacker News · 5h, 661p, 523 comments</a></p>
+            <h3 class="hd l"><a href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">AnthropicとOpenAIが共同声明　未公開モデルが暗号の弱点を別々に発見、NSAの勧告の背景だったと説明</a></h3>
+            <figure><img src="https://assets.claude.com/6d4a0d28992ade92d6fa63646fd9c9d318245c6c.jpg" alt=""><figcaption>画像:Anthropic</figcaption></figure>
+            <p>今週の耐量子暗号への「即時移行」勧告の裏に、AIによる発見があったことを両社が認めました。弱点は数学そのものにあり、NISTの耐量子標準には影響しないとしつつ、自社システムの移行を<strong>2027年前半</strong>に前倒しすると表明しています。どの方式かは伏せられたままですが、HNでは<strong>P-256</strong>を疑う声が多く、SSH鍵やTLS設定の棚卸しを先送りできない段階に来ています。</p>
+            <p><a class="more" href="https://www.anthropic.com/news/joint-statement-cryptography" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">SECURITY</span><a href="https://b.hatena.ne.jp/entry/s/togetter.com/li/2778955" target="_blank" rel="noopener noreferrer">はてなブックマーク · 14 users</a></p>
+            <h3 class="hd"><a href="https://www.lycorp.co.jp/ja/privacy-security/announcement/021037/" target="_blank" rel="noopener noreferrer">Yahoo!メールのウィジェットが件名や送信者を外部に送信　LINEヤフーの9アプリで最長7年、設定の不備で</a></h3>
+            <p>送信先は広告効果の測定サービスで、ログイン用トークンには電話番号やメールアドレスも含まれていました。不正アクセスではなく<strong>SDKやウィジェットの設定ミス</strong>が原因という点が、アプリを作る側には重い教訓です。計測ツールに何が渡っているか、自分のアプリでも点検しておきたいところです。</p>
+            <p><a class="more" href="https://www.lycorp.co.jp/ja/privacy-security/announcement/021037/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">SECURITY</span><a href="https://news.ycombinator.com/item?id=50772179" target="_blank" rel="noopener noreferrer">Hacker News · 11h, 205p, 108 comments</a></p>
+            <h3 class="hd s"><a href="https://blog.euhe.eu/posts/second-hand-router-backdoor/" target="_blank" rel="noopener noreferrer">中古の5Gルーター、買う前から自分の名字でTailscaleに登録済み　初期化しても消えない裏口</a></h3>
+            <p>売り手の<strong>Tailscale</strong>ネットワークに出口ノードとして参加させられ、認証なしのtelnetまで開いていました。同じ網には他の購入者名の機器も並んでおり、中古のネットワーク機器は「工場出荷状態」を信じず中身を確かめる必要があると分かる実例です。</p>
+            <p><a class="more" href="https://blog.euhe.eu/posts/second-hand-router-backdoor/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+        </div>
+      </section>
+
+  </main>
+
+  <div class="bottom">
+      <section class="side-box solo">
+        <h2 class="side-head">暮らし欄<small>CAREER</small></h2>
+        <article class="story">
+          <p class="meta"><span class="cat">CAREER</span><a href="https://b.hatena.ne.jp/entry/s/tech.speee.jp/entry/ai-speed-failures-engineer-value" target="_blank" rel="noopener noreferrer">はてなブックマーク · 215 users</a></p>
+          <h3 class="hd"><a href="https://tech.speee.jp/entry/ai-speed-failures-engineer-value" target="_blank" rel="noopener noreferrer">AIの速さにやり方が追いつかなかった3つの失敗　それでも残るエンジニアの価値</a></h3>
+          <p><strong>Speee</strong>の若手エンジニアが、現場を理解しないまま作った機能が使われなかったこと、方針のないままレビューをAIに任せたこと、設計の軸を持たずに構造が崩れたことを率直に振り返っています。書く速さが当たり前になった今、事業の行き先を読んだ土台づくりと、仕組みで出力を制御する責任こそが価値になるという結論は、キャリアの軸を考えるヒントになります。</p>
+          <p><a class="more" href="https://tech.speee.jp/entry/ai-speed-failures-engineer-value" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+        </article>
+      </section>
+
+      <section class="side-box quote">
+        <h2 class="side-head">きょうの名言<small>QUOTE</small></h2>
+        <div class="quote-body">
+          <blockquote>芸術は見えるものを再現するのではない。見えるようにするのである</blockquote>
+          <p class="who">パウル・クレー</p>
+        </div>
+        <p class="bio"><span class="cat">人物</span>スイス生まれの画家で、線と色彩による詩的な抽象画で知られます。バウハウスで長く教え、造形の原理を言葉で体系立てようとした理論家でもありました。この一節は、第一次世界大戦後に芸術家たちが自らの創作観を寄せたアンソロジーへの寄稿の冒頭に置かれたもので、描くことを「見えないものを形にする営み」と捉えた彼の姿勢を端的に表しています。</p>
+        <p class="src">画家、バウハウス教授、1879〜1940<br>出典:「創造的信条告白(Schöpferische Konfession)」1920年、カジミール・エートシュミット編『Tribüne der Kunst und Zeit』第13巻所収</p>
+      </section>
+  </div>
+
+  <footer class="okuzuke">
+    <p>Daily Dispatch は自動編集の個人用日刊紙です。</p>
+    <p>要約は各リンク先の元記事に基づきます。詳しくは元記事をご覧ください。</p>
+  </footer>
+</div>
+</body>
+</html>
