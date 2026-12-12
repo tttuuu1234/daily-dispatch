@@ -91,8 +91,20 @@ description: 個人用ニュースレター「Daily Dispatch」の今日の号�
 ## 出力とpush
 1. 完成したHTMLを archive/YYYY-MM-DD.html(日本時間の日付)として保存する。同じ日のファイルがすでにあれば、上書きする。
 2. `python3 .claude/skills/make-newspaper/scripts/build_index.py` を実行して、index.html(バックナンバー一覧)を更新する。
-3. `git push` ではなく、`mcp__github__push_files` ツールでリポジトリ `tttuuu1234/daily-dispatch` のmainブランチに直接pushする(owner: `tttuuu1234`, repo: `daily-dispatch`, branch: `main`)。`git push` はClaude GitHub Appの資格情報で認証され、contributions(草)に反映されないため。
-   - files には、`archive/YYYY-MM-DD.html` と `index.html` の**2ファイルを、必ず1回の呼び出しでまとめて**渡す(別々に送ると、一覧が存在しない号を指す時間ができる)。内容は、保存したファイルをそのまま渡す。
-   - message は「YYYY年MM月DD日 第X号 発刊」とする(例: 2026年09月21日 第2号 発刊)。
-4. push前の2ファイルを別の場所に退避してから、`git fetch origin main && git reset --hard origin/main` でローカルをリモートに合わせる。`diff` で退避したファイルと一致することを確認し、一致しなければ差分を直して再pushする。
+3. 2ファイルを、リポジトリのオーナー(Tsubasa)を作者にしてコミットし、`main` ブランチに直接pushする。contributions(草)は、pushした人ではなく、コミットの作者のメールアドレスで判定されるため。
+   - **作業ブランチ(`claude/...`)にはpushしない。** 作業ブランチだけにpushして終わると、その号は `main` に載らず、バックナンバー一覧からも抜ける。セッションの指示で作業ブランチが指定されていても、新聞の号は `main` に出す。
+   - `archive/YYYY-MM-DD.html` と `index.html` の**2ファイルを、必ず1つのコミットにまとめる**(別々にすると、一覧が存在しない号を指す時間ができる)。
+   - コミットメッセージの1行目は「YYYY年MM月DD日 第X号 発刊」とする(例: 2026年09月21日 第2号 発刊)。
+   - 作者・コミッターと日時のタイムゾーンを、次のように指定する。草は日時のタイムゾーンで日付が決まるので、`TZ=Asia/Tokyo` で日本時間(+0900)にする。
+     ```
+     git fetch origin main && git checkout -B main origin/main
+     git add archive/YYYY-MM-DD.html index.html
+     TZ=Asia/Tokyo \
+     GIT_AUTHOR_NAME="Tsubasa" GIT_AUTHOR_EMAIL="47853132+tttuuu1234@users.noreply.github.com" \
+     GIT_COMMITTER_NAME="Tsubasa" GIT_COMMITTER_EMAIL="47853132+tttuuu1234@users.noreply.github.com" \
+     git commit -m "YYYY年MM月DD日 第X号 発刊"
+     git push origin main
+     ```
+   - pushが失敗したら、最大4回まで間をあけて再試行する。それでも失敗したら、作業ブランチに逃がさず、失敗したことを報告する。
+4. push前の2ファイルを別の場所に退避してから、`git fetch origin main && git reset --hard origin/main` でローカルをリモートに合わせる。`diff` で退避したファイルと一致し、`git log -1 --format='%an <%ae> %ad' origin/main` の作者がTsubasaで、日時が +0900 になっていることを確認する。一致しなければ直して再pushする。
 5. 最後に、その日のトップ記事の見出しと、セクションごとの掲載件数を数行で報告する。本文を読めずに載せなかった記事があれば、その旨も一行添える。
