@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Dispatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #d8d8ce; --paper2: #cbcbc0; --ink: #1d1d1a; --sub: #56564f;
+  --spot: #22398b; --spot-soft: rgba(34,57,139,.30); --on-spot: #fff;
+  --display: "Zen Antique", "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --text: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #15161b; --paper2: #1d1e26; --ink: #e7e4d8; --sub: #a9a79a;
+    --spot: #93a8ff; --spot-soft: rgba(147,168,255,.28); --on-spot: #15161b;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #15161b; --paper2: #1d1e26; --ink: #e7e4d8; --sub: #a9a79a;
+  --spot: #93a8ff; --spot-soft: rgba(147,168,255,.28); --on-spot: #15161b;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; counter-reset: men; color: var(--ink);
+  font-family: var(--text); font-size: 15px; line-height: 1.8;
+  background-color: var(--paper);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 10%, transparent) .7px, transparent .9px);
+  background-size: 4px 4px;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--spot); outline-offset: 2px; }
+.paper { max-width: 1180px; margin: 0 auto; padding: 16px 18px 40px; }
+
+/* ===== 題字 ===== */
+.masthead {
+  display: grid; grid-template-columns: 96px 1fr 132px;
+  border-top: 6px solid var(--ink); border-bottom: 2px solid var(--ink); background: var(--paper2);
+}
+.mh-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px 6px; border-right: 1px solid var(--ink); }
+.mh-side .tate { writing-mode: vertical-rl; font-family: var(--display); font-size: 30px; letter-spacing: .3em; line-height: 1; }
+.mh-side .issue { width: 100%; padding-top: 6px; border-top: 1px solid var(--ink); text-align: center; font-family: var(--display); font-size: 14px; }
+.mh-title { min-width: 0; padding: 8px 12px 10px; text-align: center; }
+.mh-title .kicker { margin: 0; font-family: var(--display); font-size: 12px; letter-spacing: .5em; color: var(--spot); }
+.mh-title h1 {
+  margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.05;
+  font-size: clamp(38px, 8.4vw, 96px); text-shadow: 3px 3px 0 var(--spot-soft);
+}
+.mh-title .sub { margin: 4px 0 0; font-size: 13px; letter-spacing: .3em; color: var(--sub); }
+.mh-date { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 6px; border-left: 1px solid var(--ink); font-family: var(--display); line-height: 1.2; }
+.mh-date .ym { font-size: 13px; letter-spacing: .1em; }
+.mh-date .d { font-size: 58px; line-height: 1; color: var(--spot); }
+.mh-date .w { margin-top: 4px; padding-top: 3px; border-top: 1px solid var(--ink); font-size: 14px; letter-spacing: .2em; }
+
+/* ===== 号外 ===== */
+.urgent { display: flex; margin: 14px 0 0; border: 3px solid var(--ink); background: repeating-linear-gradient(135deg, transparent 0 9px, var(--spot-soft) 9px 10px); }
+.urgent .tag { writing-mode: vertical-rl; padding: 8px 9px; background: var(--spot); color: var(--on-spot); font-family: var(--display); font-size: 24px; letter-spacing: .2em; }
+.urgent .body { flex: 1; padding: 8px 14px; background: color-mix(in srgb, var(--paper) 88%, transparent); }
+.urgent h2 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 20px; }
+.urgent ul { margin: 0; padding-left: 1.2em; }
+.urgent li { margin-bottom: 4px; }
+
+/* ===== 紙面の骨格 ===== */
+.main { margin-top: 18px; }
+.men { margin: 0 0 26px; }
+.men-head { display: flex; align-items: stretch; margin: 0 0 10px; background: var(--ink); color: var(--paper); font-family: var(--display); font-weight: 400; }
+.men-head .no { display: grid; place-items: center; margin-right: -6px; padding: 4px 18px 4px 12px; background: var(--spot); color: var(--on-spot); font-size: 15px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+.men-head .no::before { counter-increment: men; content: "第" counter(men) "面"; }
+.men-head .ttl { padding: 4px 14px; font-size: 22px; letter-spacing: .12em; }
+.men-head .en { align-self: center; margin-left: auto; padding-right: 12px; font-family: var(--text); font-size: 11px; letter-spacing: .3em; opacity: .85; }
+.cols { column-count: 2; column-gap: 30px; column-rule: 1px dotted var(--sub); }
+
+/* ===== 記事 ===== */
+.story { break-inside: avoid; container-type: inline-size; padding: 10px 0 14px; border-bottom: 1px dotted var(--sub); }
+.story.top { column-span: all; padding: 8px 0 16px; border-bottom: 3px double var(--ink); }
+.story.top::before { content: "トップ記事"; display: inline-block; margin-bottom: 6px; padding: 0 9px; background: var(--ink); color: var(--paper); font-family: var(--display); font-size: 11px; letter-spacing: .25em; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0 0 3px; font-family: var(--display); font-size: 12px; }
+.cat { display: inline-block; padding: 0 7px; border: 1px solid var(--spot); color: var(--spot); font-size: 11px; letter-spacing: .14em; }
+.meta a { color: var(--sub); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.hd {
+  margin: 0 0 6px; font-family: var(--display); font-weight: 400; line-height: 1.3;
+  font-size: clamp(18px, 7.2cqi, 26px); text-shadow: 1.5px 1.5px 0 var(--spot-soft);
+  text-wrap: balance; word-break: auto-phrase;
+}
+.hd.l { font-size: clamp(26px, 5.2cqi, 44px); line-height: 1.22; text-shadow: 2px 2px 0 var(--spot-soft); }
+.hd.s { font-size: clamp(16px, 5.8cqi, 20px); }
+.hd a { text-decoration: none; }
+.hd a:hover { text-decoration: underline; text-decoration-color: var(--spot); }
+.story p { margin: 0 0 6px; text-align: justify; font-size: 14.5px; line-height: 1.85; }
+.story strong { font-weight: 900; }
+.story em { font-style: normal; border-bottom: 1px solid var(--spot); }
+.story code { font-family: inherit; padding: 0 3px; background: var(--spot-soft); }
+.story figure { margin: 0 0 8px; }
+.story figure img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); filter: grayscale(1) contrast(1.12); }
+.story figcaption { margin-top: 3px; font-size: 11.5px; color: var(--sub); }
+.more { display: inline-block; padding: 0 9px; border: 1px solid var(--spot); color: var(--spot); font-family: var(--display); font-size: 12px; text-decoration: none; }
+.more:hover { background: var(--spot); color: var(--on-spot); }
+.more::before { content: "\25B6\00a0"; font-size: 9px; }
+
+/* ===== 下の欄 ===== */
+.bottom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; align-items: start; margin-top: 8px; padding-top: 22px; border-top: 3px double var(--ink); }
+.side-box { padding: 0 12px 12px; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; background: color-mix(in srgb, var(--paper2) 55%, transparent); }
+.side-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 -12px 10px; padding: 4px 12px; background: var(--ink); color: var(--paper); font-family: var(--display); font-weight: 400; font-size: 15px; letter-spacing: .2em; }
+.side-head small { font-family: var(--text); font-size: 10px; letter-spacing: .3em; opacity: .85; }
+.bottom .story { padding: 0; border: 0; }
+.bottom .quote { grid-column: 1 / -1; }
+.bottom .solo { grid-column: 1 / -1; width: 100%; max-width: 680px; justify-self: center; }
+.quote { padding-bottom: 14px; }
+.quote .quote-body { max-width: 860px; margin: 12px auto 10px; text-align: center; }
+.quote blockquote { margin: 0; font-family: var(--display); font-size: clamp(22px, 3.4vw, 36px); line-height: 1.7; letter-spacing: .06em; text-shadow: 2px 2px 0 var(--spot-soft); text-wrap: balance; }
+.quote blockquote::before { content: "\300C"; }
+.quote blockquote::after { content: "\300D"; }
+.quote .who { margin: 10px 0 0; font-family: var(--display); font-size: clamp(20px, 2.4vw, 28px); letter-spacing: .3em; color: var(--spot); }
+.quote .who::before { content: "\2015\00a0"; }
+.quote .bio { max-width: 860px; margin: 6px auto 12px; font-size: 14px; line-height: 1.9; text-align: left; }
+.quote .bio .cat { margin-right: 8px; }
+.quote .src { margin: 0 auto; max-width: 860px; padding-top: 8px; border-top: 1px dotted var(--sub); text-align: center; font-size: 12px; line-height: 1.7; color: var(--sub); }
+
+.okuzuke { margin-top: 24px; padding-top: 10px; border-top: 6px solid var(--ink); text-align: center; font-size: 12px; color: var(--sub); }
+.okuzuke p { margin: 0 0 2px; }
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 920px) {
+  .bottom { grid-template-columns: 1fr 1fr; }
+  .bottom .quote { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .paper { padding: 12px 12px 32px; }
+  .masthead { grid-template-columns: 64px 1fr; }
+  .mh-side .tate { font-size: 22px; }
+  .mh-date { grid-column: 1 / -1; flex-direction: row; gap: 10px; border-left: 0; border-top: 1px solid var(--ink); }
+  .mh-date .d { font-size: 34px; }
+  .mh-date .w { margin: 0; padding: 0 0 0 10px; border-top: 0; border-left: 1px solid var(--ink); }
+  .cols { column-count: 1; }
+  .bottom { grid-template-columns: 1fr; }
+  .story p { text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <header class="masthead">
+    <div class="mh-side">
+      <span class="tate">日刊</span>
+      <span class="issue">第89号</span>
+    </div>
+    <div class="mh-title">
+      <p class="kicker">TECH &amp; LIFE</p>
+      <h1>Daily Dispatch</h1>
+      <p class="sub">技術と暮らしのニュース</p>
+    </div>
+    <div class="mh-date">
+      <span class="ym">2026年12月</span>
+      <span class="d">17</span>
+      <span class="w">木曜日</span>
+    </div>
+  </header>
+
+  <main class="main">
+
+      <section class="men">
+        <h2 class="men-head"><span class="no"></span><span class="ttl">AI</span><span class="en">AI NEWS &amp; AI USE</span></h2>
+        <div class="cols">
+          <article class="story top">
+            <p class="meta"><span class="cat">AI</span><a href="https://news.ycombinator.com/item?id=50911482" target="_blank" rel="noopener noreferrer">Hacker News · 24h, 604p, 175 comments</a></p>
+            <h3 class="hd l"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener noreferrer">Google「Gemini Decision 2」、文章を書かずに「判定」だけ返すAI　出力トークンは無料、応答は120〜170ミリ秒</a></h3>
+            <p><strong>Google</strong>の新モデルは、入力と決まった質問を受け取り、選択肢ごとの確率を1回で返します。入力100万トークンあたり0.10ドルで出力は無料、同じ入力に何問投げても課金は1回だけです。アプリの投稿審査や問い合わせの振り分け、エージェントの<em>ツール選択</em>のように「分類するだけ」の処理を、高価な汎用モデルから切り出す選択肢になります。</p>
+            <p><a class="more" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI</span><a href="https://news.ycombinator.com/item?id=50913048" target="_blank" rel="noopener noreferrer">Hacker News · 21h, 1146p, 389 comments</a></p>
+            <h3 class="hd"><a href="https://openintelligence.foundation/protect-open-models/" target="_blank" rel="noopener noreferrer">「オープンモデルを守れ」米議会への公開書簡　TRACE法案の撤回などを求める</a></h3>
+            <p>15日号で伝えた<em>TRACE法案</em>に、米国の非営利団体<strong>Open Intelligence Foundation</strong>が反対の署名を集めています。懸念国のモデルとその派生物をダウンロードする人に身元の確認を課す内容で、手元で動かすオープンモデルを使う開発者にも関わります。HNでは1100点を超え、関心の高さがうかがえます。</p>
+            <p><a class="more" href="https://openintelligence.foundation/protect-open-models/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI</span><a href="https://news.ycombinator.com/item?id=50905666" target="_blank" rel="noopener noreferrer">Hacker News · 31h, 510p, 196 comments</a></p>
+            <h3 class="hd"><a href="https://go.dev/blog/llm-era" target="_blank" rel="noopener noreferrer">Go言語、AIを使った貢献のルールを公表　変更は全行を説明できること、AIを共著者にしない</a></h3>
+            <p><strong>Go</strong>への変更提案は1年で2倍以上に増え、気軽な提案は3倍に増えた一方、採用率は約30%に半減しました。ルールを守らない提案はレビューせずに閉じ、繰り返す人は参加を禁じることもあります。AIで書いたコードの責任は人が負う、という線引きは、OSSに限らずチーム開発の規範づくりにも参考になります。</p>
+            <p><a class="more" href="https://go.dev/blog/llm-era" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI</span><a href="https://news.ycombinator.com/item?id=50917761" target="_blank" rel="noopener noreferrer">Hacker News · 11h, 556p, 335 comments</a></p>
+            <h3 class="hd s"><a href="https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/" target="_blank" rel="noopener noreferrer">最新AIにCTの読影レポートを書かせると、8〜9割に重大な誤り　放射線科医が8モデルを検証</a></h3>
+            <p>最も良かった<strong>GPT-6.3 Astra</strong>でも、70件中57件で臨床上の大きな誤りがありました。骨折の有無のような狭い問いには強くても、所見全体をまとめると崩れます。推論の強さを上げても結果はほぼ変わらず、「ベンチマークの高得点」と「実務で任せられること」の差を示す例です。</p>
+            <p><a class="more" href="https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI USE</span><a href="https://b.hatena.ne.jp/entry/s/type.jp/et/feature/32323/" target="_blank" rel="noopener noreferrer">はてなブックマーク · 12/16, 426 users</a></p>
+            <h3 class="hd"><a href="https://type.jp/et/feature/32323/" target="_blank" rel="noopener noreferrer">まつもとゆきひろ氏、コードを書かずレビューもAIに　合格の条件は「既存テストが全部通り、速度が落ちないこと」</a></h3>
+            <p><strong>Ruby</strong>の生みの親は、AOTコンパイラ<em>Spinel</em>の開発でゲートを満たしたPRだけをAIに自動で取り込ませています。正解の基準は既存の<strong>CRuby</strong>に置き、AIの間違いはメモリ機能にルールとして記録して、1〜2週間ごとに整理します。既存テストの期待値変更やスキップは禁止、という線引きはそのまま真似できます。</p>
+            <p><a class="more" href="https://type.jp/et/feature/32323/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI USE</span><a href="https://b.hatena.ne.jp/entry/s/zenn.dev/levtech/articles/c022b2c9d5c019" target="_blank" rel="noopener noreferrer">はてなブックマーク · 12/16, 44 users</a></p>
+            <h3 class="hd s"><a href="https://zenn.dev/levtech/articles/c022b2c9d5c019" target="_blank" rel="noopener noreferrer">E2EテストをAIに任せる前に、規約を「守らないと落ちる」形にする</a></h3>
+            <p><strong>レバテック</strong>のQAエンジニアが、型でロケーターに触れなくする、固定秒数の待機や<code>.only</code>を静的に検出する、アサーション数の減少を比べる、といった手順を紹介しています。AIが書いたテストを人が読み直すのでは丸投げにならない、という問題意識は、Flutterの統合テストにも当てはまります。</p>
+            <p><a class="more" href="https://zenn.dev/levtech/articles/c022b2c9d5c019" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="men">
+        <h2 class="men-head"><span class="no"></span><span class="ttl">ITニュース</span><span class="en">IT NEWS</span></h2>
+        <div class="cols">
+          <article class="story top">
+            <p class="meta"><span class="cat">IT</span><a href="https://news.ycombinator.com/item?id=50924202" target="_blank" rel="noopener noreferrer">Hacker News · 3h, 1491p, 337 comments</a></p>
+            <h3 class="hd l"><a href="https://annas-archive.gl/" target="_blank" rel="noopener noreferrer">影の図書館「Anna's Archive」、サーバーを失い「おそらく終わり」と表明　執行措置とみられる</a></h3>
+            <p>運営者は、執行措置とみられる理由でサーバーにもデータにも触れられなくなったと説明しています。データの多くはボランティアや一部の企業が保存しているといい、最後のソースコードも公開しました。論文や書籍を大量に集めた巨大なコレクションが、今後どこでどう保存されるのかが焦点になります。</p>
+            <p><a class="more" href="https://annas-archive.gl/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">IT</span><a href="https://news.ycombinator.com/item?id=50920167" target="_blank" rel="noopener noreferrer">Hacker News · 8h, 370p, 154 comments</a></p>
+            <h3 class="hd"><a href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/" target="_blank" rel="noopener noreferrer">Apple、自社製5Gモデム用のメモリを米国で調達　Micronのバージニア工場、2028年から生産</a></h3>
+            <p>米国で初めて<em>LPDDR5X</em>を量産し、両社の購入の約束は約85億ドルにのぼります。<strong>Apple</strong>の<strong>ジョン・ターナス</strong>CEOは、消費者向け製品のメモリは今も逼迫していると述べました。AI需要でメモリが取り合いになるなか、端末の価格や供給にも関わる動きです。</p>
+            <p><a class="more" href="https://www.apple.com/newsroom/2026/12/micron-and-apple-expand-partnership-with-american-made-memory/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">IT</span><a href="https://www.publickey1.jp/blog/26/githubpull_request_artifacts.html" target="_blank" rel="noopener noreferrer">Publickey · 12/17</a></p>
+            <h3 class="hd s"><a href="https://www.publickey1.jp/blog/26/githubpull_request_artifacts.html" target="_blank" rel="noopener noreferrer">GitHub、プルリクエストに画像や図を添付できる「Pull request artifacts」を公開プレビュー</a></h3>
+            <p>UI変更の前後比較、性能のグラフ、構成図などをPRにまとめて置けます。AIエージェントでPRが量産され、レビューが詰まりやすくなったことが背景にあります。画面の変化が要のモバイル開発では、スクリーンショットの貼り方を見直すきっかけになりそうです。</p>
+            <p><a class="more" href="https://www.publickey1.jp/blog/26/githubpull_request_artifacts.html" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="men">
+        <h2 class="men-head"><span class="no"></span><span class="ttl">セキュリティ</span><span class="en">SECURITY</span></h2>
+        <div class="cols">
+          <article class="story top">
+            <p class="meta"><span class="cat">SECURITY</span><a href="https://news.ycombinator.com/item?id=50923985" target="_blank" rel="noopener noreferrer">Hacker News · 3h, 151p, 42 comments</a></p>
+            <h3 class="hd l"><a href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener noreferrer">Redisに侵入、盗まれたGitHubトークンで不正なワークフロー　顧客26件のバックアップが流出、パッケージの署名鍵を交換</a></h3>
+            <p>攻撃者はテスト結果の管理サービスから認証情報を得て、<strong>GitHub Actions</strong>で不正なコードを実行しました。パッケージやコンテナの改ざんは今のところ確認されていません。ただ、<em>packages.redis.io</em>からRedisを入れている環境は、次の更新の前に古い鍵を外し、新しい鍵に切り替える必要があります。CIのトークン管理を見直す材料にもなります。</p>
+            <p><a class="more" href="https://redis.io/blog/security-incident-redis-development-systems-122026/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">SECURITY</span><a href="https://news.ycombinator.com/item?id=50921788" target="_blank" rel="noopener noreferrer">Hacker News · 6h, 346p, 278 comments</a></p>
+            <h3 class="hd"><a href="https://www.allstate.com/serviceupdate" target="_blank" rel="noopener noreferrer">米保険大手Allstate、AIの攻撃ツールに「数週間ほぼ休みなく」攻撃されたと公表　防御のため一部システムを順に停止</a></h3>
+            <p>防御のためにシステムを順に止めた結果、顧客対応や保険金の手続きにも影響が出ました。会社は延滞料を取り消し、失効した契約を元に戻しています。AIによる攻撃の対処そのものが業務停止を招くという、これから他社でも起こりうる形の被害です。</p>
+            <p><a class="more" href="https://www.allstate.com/serviceupdate" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">SECURITY</span><a href="https://news.ycombinator.com/item?id=50924548" target="_blank" rel="noopener noreferrer">Hacker News · 3h, 190p, 57 comments</a></p>
+            <h3 class="hd s"><a href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/" target="_blank" rel="noopener noreferrer">iOSで「許可しない」を選んでもカメラ映像を取られる脆弱性、詳細が公開　iOS 27.2などで修正済み</a></h3>
+            <p>カメラの映像源を、どのアプリのものか確かめずに渡していたため、<strong>計測</strong>アプリなど許可済みのアプリの映像を別のアプリが受け取れました。録画中の表示も出なかったといいます。10月の<em>iOS 27.2</em>、26.7.2、18.7.11で修正済みなので、手元の端末とテスト機が更新済みか確かめておきましょう。</p>
+            <p><a class="more" href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+        </div>
+      </section>
+
+  </main>
+
+  <div class="bottom">
+      <section class="side-box solo">
+        <h2 class="side-head">暮らし欄<small>CAREER</small></h2>
+        <article class="story">
+          <p class="meta"><span class="cat">CAREER</span><a href="https://b.hatena.ne.jp/entry/s/developers.gnavi.co.jp/entry/engineer-axis-after-ai/" target="_blank" rel="noopener noreferrer">はてなブックマーク · 12/16, 70 users</a></p>
+          <h3 class="hd"><a href="https://developers.gnavi.co.jp/entry/engineer-axis-after-ai/" target="_blank" rel="noopener noreferrer">職種の境界が溶けたあと、エンジニアは何を軸に戦うか　AIが下げたのは「作る」壁で、「わかる」壁ではない</a></h3>
+          <p><strong>ぐるなび</strong>の保守運用エンジニアが、AIで誰でも作れるようになった後の価値の置き場所を整理しています。保守コストを見積もる力、AIが知らない現場の一次情報、利害の違う相手との合意づくり、他職種が安全に作れる土台の整備。コードを書く速さ以外に何を積み上げるかを考える手がかりになります。</p>
+          <p><a class="more" href="https://developers.gnavi.co.jp/entry/engineer-axis-after-ai/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+        </article>
+      </section>
+
+      <section class="side-box quote">
+        <h2 class="side-head">きょうの名言<small>QUOTE</small></h2>
+        <div class="quote-body">
+          <blockquote>幸福な家庭はどれも似たものだが、不幸な家庭はいずれもそれぞれに不幸なものである</blockquote>
+          <p class="who">レフ・トルストイ</p>
+        </div>
+        <p class="bio"><span class="cat">人物</span>『戦争と平和』『アンナ・カレーニナ』で知られるロシアの小説家です。晩年は非暴力や簡素な暮らしを説く思想家としても大きな影響を与えました。この一文は『アンナ・カレーニナ』の書き出しで、うまくいくものには共通の条件があり、失敗にはそれぞれ固有の理由がある、という意味で、いまも多くの分野で引かれています。</p>
+        <p class="src">ロシアの小説家・思想家、1828年〜1910年<br>出典:『アンナ・カレーニナ』第1部 第1章 冒頭</p>
+      </section>
+  </div>
+
+  <footer class="okuzuke">
+    <p>Daily Dispatch は自動編集の個人用日刊紙です。</p>
+    <p>要約は各リンク先の元記事に基づきます。詳しくは元記事をご覧ください。</p>
+  </footer>
+</div>
+</body>
+</html>
