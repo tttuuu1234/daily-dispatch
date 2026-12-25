@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Dispatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Antique&family=Zen+Old+Mincho:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #d8d8ce; --paper2: #cbcbc0; --ink: #1d1d1a; --sub: #56564f;
+  --spot: #22398b; --spot-soft: rgba(34,57,139,.30); --on-spot: #fff;
+  --display: "Zen Antique", "Shippori Mincho B1", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --text: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #15161b; --paper2: #1d1e26; --ink: #e7e4d8; --sub: #a9a79a;
+    --spot: #93a8ff; --spot-soft: rgba(147,168,255,.28); --on-spot: #15161b;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #15161b; --paper2: #1d1e26; --ink: #e7e4d8; --sub: #a9a79a;
+  --spot: #93a8ff; --spot-soft: rgba(147,168,255,.28); --on-spot: #15161b;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; counter-reset: men; color: var(--ink);
+  font-family: var(--text); font-size: 15px; line-height: 1.8;
+  background-color: var(--paper);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 10%, transparent) .7px, transparent .9px);
+  background-size: 4px 4px;
+}
+a { color: inherit; }
+a:focus-visible { outline: 2px solid var(--spot); outline-offset: 2px; }
+.paper { max-width: 1180px; margin: 0 auto; padding: 16px 18px 40px; }
+
+/* ===== 題字 ===== */
+.masthead {
+  display: grid; grid-template-columns: 96px 1fr 132px;
+  border-top: 6px solid var(--ink); border-bottom: 2px solid var(--ink); background: var(--paper2);
+}
+.mh-side { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 10px 6px; border-right: 1px solid var(--ink); }
+.mh-side .tate { writing-mode: vertical-rl; font-family: var(--display); font-size: 30px; letter-spacing: .3em; line-height: 1; }
+.mh-side .issue { width: 100%; padding-top: 6px; border-top: 1px solid var(--ink); text-align: center; font-family: var(--display); font-size: 14px; }
+.mh-title { min-width: 0; padding: 8px 12px 10px; text-align: center; }
+.mh-title .kicker { margin: 0; font-family: var(--display); font-size: 12px; letter-spacing: .5em; color: var(--spot); }
+.mh-title h1 {
+  margin: 0; font-family: var(--display); font-weight: 400; line-height: 1.05;
+  font-size: clamp(38px, 8.4vw, 96px); text-shadow: 3px 3px 0 var(--spot-soft);
+}
+.mh-title .sub { margin: 4px 0 0; font-size: 13px; letter-spacing: .3em; color: var(--sub); }
+.mh-date { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px 6px; border-left: 1px solid var(--ink); font-family: var(--display); line-height: 1.2; }
+.mh-date .ym { font-size: 13px; letter-spacing: .1em; }
+.mh-date .d { font-size: 58px; line-height: 1; color: var(--spot); }
+.mh-date .w { margin-top: 4px; padding-top: 3px; border-top: 1px solid var(--ink); font-size: 14px; letter-spacing: .2em; }
+
+/* ===== 号外 ===== */
+.urgent { display: flex; margin: 14px 0 0; border: 3px solid var(--ink); background: repeating-linear-gradient(135deg, transparent 0 9px, var(--spot-soft) 9px 10px); }
+.urgent .tag { writing-mode: vertical-rl; padding: 8px 9px; background: var(--spot); color: var(--on-spot); font-family: var(--display); font-size: 24px; letter-spacing: .2em; }
+.urgent .body { flex: 1; padding: 8px 14px; background: color-mix(in srgb, var(--paper) 88%, transparent); }
+.urgent h2 { margin: 0 0 4px; font-family: var(--display); font-weight: 400; font-size: 20px; }
+.urgent ul { margin: 0; padding-left: 1.2em; }
+.urgent li { margin-bottom: 4px; }
+
+/* ===== 紙面の骨格 ===== */
+.main { margin-top: 18px; }
+.men { margin: 0 0 26px; }
+.men-head { display: flex; align-items: stretch; margin: 0 0 10px; background: var(--ink); color: var(--paper); font-family: var(--display); font-weight: 400; }
+.men-head .no { display: grid; place-items: center; margin-right: -6px; padding: 4px 18px 4px 12px; background: var(--spot); color: var(--on-spot); font-size: 15px; clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+.men-head .no::before { counter-increment: men; content: "第" counter(men) "面"; }
+.men-head .ttl { padding: 4px 14px; font-size: 22px; letter-spacing: .12em; }
+.men-head .en { align-self: center; margin-left: auto; padding-right: 12px; font-family: var(--text); font-size: 11px; letter-spacing: .3em; opacity: .85; }
+.cols { column-count: 2; column-gap: 30px; column-rule: 1px dotted var(--sub); }
+
+/* ===== 記事 ===== */
+.story { break-inside: avoid; container-type: inline-size; padding: 10px 0 14px; border-bottom: 1px dotted var(--sub); }
+.story.top { column-span: all; padding: 8px 0 16px; border-bottom: 3px double var(--ink); }
+.story.top::before { content: "トップ記事"; display: inline-block; margin-bottom: 6px; padding: 0 9px; background: var(--ink); color: var(--paper); font-family: var(--display); font-size: 11px; letter-spacing: .25em; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; margin: 0 0 3px; font-family: var(--display); font-size: 12px; }
+.cat { display: inline-block; padding: 0 7px; border: 1px solid var(--spot); color: var(--spot); font-size: 11px; letter-spacing: .14em; }
+.meta a { color: var(--sub); text-decoration: none; }
+.meta a:hover { text-decoration: underline; }
+.hd {
+  margin: 0 0 6px; font-family: var(--display); font-weight: 400; line-height: 1.3;
+  font-size: clamp(18px, 7.2cqi, 26px); text-shadow: 1.5px 1.5px 0 var(--spot-soft);
+  text-wrap: balance; word-break: auto-phrase;
+}
+.hd.l { font-size: clamp(26px, 5.2cqi, 44px); line-height: 1.22; text-shadow: 2px 2px 0 var(--spot-soft); }
+.hd.s { font-size: clamp(16px, 5.8cqi, 20px); }
+.hd a { text-decoration: none; }
+.hd a:hover { text-decoration: underline; text-decoration-color: var(--spot); }
+.story p { margin: 0 0 6px; text-align: justify; font-size: 14.5px; line-height: 1.85; }
+.story strong { font-weight: 900; }
+.story em { font-style: normal; border-bottom: 1px solid var(--spot); }
+.story code { font-family: inherit; padding: 0 3px; background: var(--spot-soft); }
+.story figure { margin: 0 0 8px; }
+.story figure img { display: block; width: 100%; height: auto; border: 1px solid var(--ink); filter: grayscale(1) contrast(1.12); }
+.story figcaption { margin-top: 3px; font-size: 11.5px; color: var(--sub); }
+.more { display: inline-block; padding: 0 9px; border: 1px solid var(--spot); color: var(--spot); font-family: var(--display); font-size: 12px; text-decoration: none; }
+.more:hover { background: var(--spot); color: var(--on-spot); }
+.more::before { content: "\25B6\00a0"; font-size: 9px; }
+
+/* ===== 下の欄 ===== */
+.bottom { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; align-items: start; margin-top: 8px; padding-top: 22px; border-top: 3px double var(--ink); }
+.side-box { padding: 0 12px 12px; border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; background: color-mix(in srgb, var(--paper2) 55%, transparent); }
+.side-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 -12px 10px; padding: 4px 12px; background: var(--ink); color: var(--paper); font-family: var(--display); font-weight: 400; font-size: 15px; letter-spacing: .2em; }
+.side-head small { font-family: var(--text); font-size: 10px; letter-spacing: .3em; opacity: .85; }
+.bottom .story { padding: 0; border: 0; }
+.bottom .quote { grid-column: 1 / -1; }
+.bottom .solo { grid-column: 1 / -1; width: 100%; max-width: 680px; justify-self: center; }
+.quote { padding-bottom: 14px; }
+.quote .quote-body { max-width: 860px; margin: 12px auto 10px; text-align: center; }
+.quote blockquote { margin: 0; font-family: var(--display); font-size: clamp(22px, 3.4vw, 36px); line-height: 1.7; letter-spacing: .06em; text-shadow: 2px 2px 0 var(--spot-soft); text-wrap: balance; }
+.quote blockquote::before { content: "\300C"; }
+.quote blockquote::after { content: "\300D"; }
+.quote .who { margin: 10px 0 0; font-family: var(--display); font-size: clamp(20px, 2.4vw, 28px); letter-spacing: .3em; color: var(--spot); }
+.quote .who::before { content: "\2015\00a0"; }
+.quote .bio { max-width: 860px; margin: 6px auto 12px; font-size: 14px; line-height: 1.9; text-align: left; }
+.quote .bio .cat { margin-right: 8px; }
+.quote .src { margin: 0 auto; max-width: 860px; padding-top: 8px; border-top: 1px dotted var(--sub); text-align: center; font-size: 12px; line-height: 1.7; color: var(--sub); }
+
+.okuzuke { margin-top: 24px; padding-top: 10px; border-top: 6px solid var(--ink); text-align: center; font-size: 12px; color: var(--sub); }
+.okuzuke p { margin: 0 0 2px; }
+
+/* ===== レスポンシブ ===== */
+@media (max-width: 920px) {
+  .bottom { grid-template-columns: 1fr 1fr; }
+  .bottom .quote { grid-column: 1 / -1; }
+}
+@media (max-width: 600px) {
+  .paper { padding: 12px 12px 32px; }
+  .masthead { grid-template-columns: 64px 1fr; }
+  .mh-side .tate { font-size: 22px; }
+  .mh-date { grid-column: 1 / -1; flex-direction: row; gap: 10px; border-left: 0; border-top: 1px solid var(--ink); }
+  .mh-date .d { font-size: 34px; }
+  .mh-date .w { margin: 0; padding: 0 0 0 10px; border-top: 0; border-left: 1px solid var(--ink); }
+  .cols { column-count: 1; }
+  .bottom { grid-template-columns: 1fr; }
+  .story p { text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <header class="masthead">
+    <div class="mh-side">
+      <span class="tate">日刊</span>
+      <span class="issue">第98号</span>
+    </div>
+    <div class="mh-title">
+      <p class="kicker">TECH &amp; LIFE</p>
+      <h1>Daily Dispatch</h1>
+      <p class="sub">技術と暮らしのニュース</p>
+    </div>
+    <div class="mh-date">
+      <span class="ym">2026年12月</span>
+      <span class="d">26</span>
+      <span class="w">土曜日</span>
+    </div>
+  </header>
+
+  <main class="main">
+
+      <section class="men">
+        <h2 class="men-head"><span class="no"></span><span class="ttl">AI</span><span class="en">AI NEWS &amp; AI USE</span></h2>
+        <div class="cols">
+          <article class="story top">
+            <p class="meta"><span class="cat">AI</span><a href="https://gigazine.net/news/20261225-openai-eci/" target="_blank" rel="noopener noreferrer">GIGAZINE · 12/25</a></p>
+            <h3 class="hd l"><a href="https://gigazine.net/news/20261225-openai-eci/" target="_blank" rel="noopener noreferrer">OpenAI、社内限定モデル7つを含む能力指標を公開　2026年の伸びは22ポイント、前年の約9ポイントから加速</a></h3>
+            <figure><img src="https://i.gzn.jp/img/2026/12/25/openai-eci/00.png" alt=""><figcaption>画像:GIGAZINE</figcaption></figure>
+            <p>外から見える公開モデルだけでは、最先端との距離を測れないことを示す数字です。<strong>OpenAI</strong>の研究者1人あたりの実験数も、10月時点の1.68倍から11月下旬には2.83倍(2025年比)に増えました。AIでAI開発を速める動きが、すでに研究の現場に表れています。</p>
+            <p><a class="more" href="https://gigazine.net/news/20261225-openai-eci/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI</span><a href="https://news.ycombinator.com/item?id=51042083" target="_blank" rel="noopener noreferrer">Hacker News · 26h, 515p, 231 comments</a></p>
+            <h3 class="hd"><a href="https://maccus.fr/en/chatgpt-codex-refuse-compose-music/" target="_blank" rel="noopener noreferrer">ChatGPTとCodex、MIDIや楽譜での作曲を断るように　音声生成機能の公開後に報告が相次ぐ</a></h3>
+            <p>昨日お伝えした効果音・BGM生成機能の裏側です。利用者によると、追加された<em>Sound</em>プラグインの指示文に作曲を禁じる一文があり、機能を切っても断られるといいます。<strong>OpenAI</strong>からの正式な説明は確認できていません。昨日までできた作業が、予告なく止まるリスクを考えさせられます。</p>
+            <p><a class="more" href="https://maccus.fr/en/chatgpt-codex-refuse-compose-music/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI</span><a href="https://gigazine.net/news/20261225-llm-jp-4-2/" target="_blank" rel="noopener noreferrer">GIGAZINE · 12/25</a></p>
+            <h3 class="hd"><a href="https://gigazine.net/news/20261225-llm-jp-4-2/" target="_blank" rel="noopener noreferrer">国産のオープンモデル「LLM-jp-4.2」、まず8B版を公開　前世代の33B版を上回る総合スコア</a></h3>
+            <figure><img src="https://i.gzn.jp/img/2026/12/25/llm-jp-4-2/00.png" alt=""><figcaption>画像:GIGAZINE</figcaption></figure>
+            <p><strong>国立情報学研究所</strong>が事前学習から手がけたモデルで、Apache 2.0ライセンスのため商用でも使いやすいのが利点です。軽量なGGUF版もあり、手元のPCで日本語AIを試す選択肢が増えました。性能は同規模の<em>Qwen3.5-9B</em>とほぼ同じ水準です。</p>
+            <p><a class="more" href="https://gigazine.net/news/20261225-llm-jp-4-2/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI</span><a href="https://gigazine.net/news/20261225-ai-credit-citations/" target="_blank" rel="noopener noreferrer">GIGAZINE · 12/25</a></p>
+            <h3 class="hd s"><a href="https://gigazine.net/news/20261225-ai-credit-citations/" target="_blank" rel="noopener noreferrer">AIが作った架空の参考文献、2025年だけで約12万8000件　論文250万本の調査で推計</a></h3>
+            <p><strong>コーネル大学</strong>などの研究で、架空の文献は多くの論文に1〜2件ずつ紛れ、コンピューターサイエンスでも目立ちました。AIに調べものを頼むときは、出典が実在するかまで確かめる習慣が欠かせません。</p>
+            <p><a class="more" href="https://gigazine.net/news/20261225-ai-credit-citations/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI USE</span><a href="https://b.hatena.ne.jp/entry/s/techblog.whitehealthcare.co.jp/entry/2026/12/24/234802" target="_blank" rel="noopener noreferrer">はてなブックマーク · 216 users</a></p>
+            <h3 class="hd"><a href="https://techblog.whitehealthcare.co.jp/entry/2026/12/24/234802" target="_blank" rel="noopener noreferrer">自作の「司令塔」をやめ、Claude CodeのProjectsへ　作り込んだからこそ分かった公式機能の良さ</a></h3>
+            <p>複数のAIを並行で動かすと、見回り役の人間が詰まります。著者は、作業役から司令塔へ通知を打ち込む方式で入力中の文を壊され、状態を見に行く方式へ変えました。指示書に「ゴール、背景、やらないこと、完了の条件」を書く型は、すぐまねできます。<em>Projects</em>ではリポジトリのフックやMCP設定が効かない点に注意。</p>
+            <p><a class="more" href="https://techblog.whitehealthcare.co.jp/entry/2026/12/24/234802" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">AI USE</span><a href="https://b.hatena.ne.jp/entry/s/zenn.dev/route06/articles/ada3490bde22a4" target="_blank" rel="noopener noreferrer">はてなブックマーク · 452 users</a></p>
+            <h3 class="hd"><a href="https://zenn.dev/route06/articles/ada3490bde22a4" target="_blank" rel="noopener noreferrer">2026年末、AIコーディング環境の現在地　道具は「足す」より「引く」</a></h3>
+            <p>1年間さまざまな道具を試した開発者が残したのは、普通のターミナル、音声入力、少数の自作スキルでした。現在地・次の作業・やり残しを確認するスキルは、AIとの作業が枝分かれしがちな人に効きそうです。中身を把握できない大きな仕組みは本流に入れない、という判断基準も参考になります。</p>
+            <p><a class="more" href="https://zenn.dev/route06/articles/ada3490bde22a4" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="men">
+        <h2 class="men-head"><span class="no"></span><span class="ttl">ITニュース</span><span class="en">IT NEWS</span></h2>
+        <div class="cols">
+          <article class="story top">
+            <p class="meta"><span class="cat">IT</span><a href="https://www.itmedia.co.jp/news/article/2612/25/2000004403/" target="_blank" rel="noopener noreferrer">ITmedia NEWS · 12/25</a></p>
+            <h3 class="hd l"><a href="https://www.itmedia.co.jp/news/article/2612/25/2000004403/" target="_blank" rel="noopener noreferrer">「楽天ペイ」、全iOSで銀行出金と請求を停止　iOS 26未満はチャージと送金もできず</a></h3>
+            <figure><img src="https://www.itmedia.co.jp/news/article/ogp/2612/25/2000004403/10015987/2048" alt=""><figcaption>画像:ITmedia NEWS</figcaption></figure>
+            <p>銀行アプリに続き、決済アプリでも古いiOSの切り離しが進んでいます。<strong>楽天ペイメント</strong>は理由を明かしていませんが、最新版でも一部機能が止まっている点が目を引きます。アプリ開発者にとっては、対応OSの下限を機能ごとに変える実例であり、自分のアプリの基準を見直す材料にもなります。</p>
+            <p><a class="more" href="https://www.itmedia.co.jp/news/article/2612/25/2000004403/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">IT</span><a href="https://news.ycombinator.com/item?id=51052051" target="_blank" rel="noopener noreferrer">Hacker News · 4h, 425p, 145 comments</a></p>
+            <h3 class="hd"><a href="https://freenet.org/about/news/freenet-1-0/" target="_blank" rel="noopener noreferrer">サーバーのいらない分散型ネットワーク「Freenet 1.0」公開　アプリの後方互換を約束</a></h3>
+            <figure><img src="https://freenet.org/images/og-card.png" alt=""><figcaption>画像:Freenet</figcaption></figure>
+            <p>参加者の端末が少しずつ容量と処理能力を出し合い、ブラウザーから使えるアプリを動かします。運営者にも支配権がない設計で、チャットや掲示板など180以上が公開済みです。開発元は実験的な面が残ると認めていますが、互換性の約束で試しに作る土台はできました。</p>
+            <p><a class="more" href="https://freenet.org/about/news/freenet-1-0/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">IT</span><a href="https://news.ycombinator.com/item?id=51045612" target="_blank" rel="noopener noreferrer">Hacker News · 19h, 264p, 138 comments</a></p>
+            <h3 class="hd"><a href="https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/" target="_blank" rel="noopener noreferrer">恒例のクリスマスに「Ruby 4.1」公開　メモリ使用量はRailsの計測で前版より16%減</a></h3>
+            <p>新しい実行時コンパイラー<em>ZJIT</em>が本番で使える段階に入りました。ただし実アプリに近い計測では、従来の<em>YJIT</em>より平均で約3%遅く、乗り換えは自分のアプリで測ってからが無難です。量子コンピューター時代の暗号への対応も、標準ライブラリに広がりました。</p>
+            <p><a class="more" href="https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="men">
+        <h2 class="men-head"><span class="no"></span><span class="ttl">Flutter</span><span class="en">FLUTTER &amp; DART</span></h2>
+        <div class="cols">
+          <article class="story top">
+            <p class="meta"><span class="cat">FLUTTER</span><a href="https://github.com/flutter/flutter/blob/stable/CHANGELOG.md" target="_blank" rel="noopener noreferrer">GitHub · 12/21</a></p>
+            <h3 class="hd l"><a href="https://github.com/flutter/flutter/blob/stable/CHANGELOG.md" target="_blank" rel="noopener noreferrer">Flutter 3.50.4公開　Androidでネイティブ部品に重ねて描くと、GPUメモリーが増え続ける不具合を修正</a></h3>
+            <p>地図やWebViewなどの上にFlutterのUIを重ね、HCPPという表示方式を有効にしているアプリは、早めの更新が安心です。<code>flutter pub cache clean</code>などの確認画面で固まる問題も直りました。開発用ツールが接続元を検証していなかった点も修正され、同梱のDartは3.14.4になっています。</p>
+            <p><a class="more" href="https://github.com/flutter/flutter/blob/stable/CHANGELOG.md" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">FLUTTER</span><a href="https://pub.dev/packages/pigeon/changelog" target="_blank" rel="noopener noreferrer">pub.dev · 12/19</a></p>
+            <h3 class="hd"><a href="https://pub.dev/packages/pigeon/changelog" target="_blank" rel="noopener noreferrer">「Pigeon」31系で破壊的変更　イベント用の@EventChannelApiを廃止し、Streamを返す書き方に統一</a></h3>
+            <p>ネイティブからイベントを受け取るコードは書き直しが必要です。生成されるStreamが<strong>購読1つまで</strong>に変わるため、複数の画面で聞いている場合は<code>asBroadcastStream()</code>を挟まないと動きません。移行手順はAI向けのスキルとしても用意されています。</p>
+            <p><a class="more" href="https://pub.dev/packages/pigeon/changelog" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">FLUTTER</span><a href="https://zenn.dev/assign/articles/88fd0dcf5fede2" target="_blank" rel="noopener noreferrer">Zenn · 12/21</a></p>
+            <h3 class="hd"><a href="https://zenn.dev/assign/articles/88fd0dcf5fede2" target="_blank" rel="noopener noreferrer">プッシュ通知が届いてからアプリが開くまで　firebase_messagingの中身を読んで不具合を解明</a></h3>
+            <p>1回のタップで同じ画面が2枚開く、開封の計測が記録されない。通知まわりで起きがちな謎を、内部のコードまで追って説明しています。サーバー、配信サービス、端末のどこで止まったかを切り分ける地図として、手元に置きたい記事です。</p>
+            <p><a class="more" href="https://zenn.dev/assign/articles/88fd0dcf5fede2" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">FLUTTER</span><a href="https://qiita.com/jin112343/items/851d6caedd6f6decfab2" target="_blank" rel="noopener noreferrer">Qiita · 12/24</a></p>
+            <h3 class="hd"><a href="https://qiita.com/jin112343/items/851d6caedd6f6decfab2" target="_blank" rel="noopener noreferrer">73言語・2,628画面の文字切れを、画像を見ずに約40秒で検査　描画後の文字に「省略された?」と聞くテスト</a></h3>
+            <p>スクリーンショットの見比べをやめ、<code>flutter test</code>の中で<em>RenderParagraph</em>に直接確かめます。対策を外すと全言語で文字が切れ、長いといわれるドイツ語は21位でした。代表の言語だけで試す危うさが、数字で分かります。</p>
+            <p><a class="more" href="https://qiita.com/jin112343/items/851d6caedd6f6decfab2" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">FLUTTER</span><a href="https://zenn.dev/tyngw/articles/26a88fb9d73a6b" target="_blank" rel="noopener noreferrer">Zenn · 12/22</a></p>
+            <h3 class="hd"><a href="https://zenn.dev/tyngw/articles/26a88fb9d73a6b" target="_blank" rel="noopener noreferrer">モバイルのE2Eテスト、「e2e」に書き換えて分かった強み　曖昧な指定は失敗にして教えてくれる</a></h3>
+            <p>同じ文字で始まる要素が2つあると、<em>Appium</em>も<em>Maestro</em>も黙って片方を選び、テストは通ってしまいました。失敗時の画面情報は774文字と小さく、テストの修正をAIに任せる人ほど恩恵がありそうです。</p>
+            <p><a class="more" href="https://zenn.dev/tyngw/articles/26a88fb9d73a6b" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">FLUTTER</span><a href="https://zenn.dev/hk_work/articles/flutter-daily-reminder-dst-calendar-day" target="_blank" rel="noopener noreferrer">Zenn · 12/25</a></p>
+            <h3 class="hd"><a href="https://zenn.dev/hk_work/articles/flutter-daily-reminder-dst-calendar-day" target="_blank" rel="noopener noreferrer">毎日の通知を「24時間後」で予約すると、夏時間の前日から1時間ずれたまま届く</a></h3>
+            <p>原因は、日付に<code>Duration(days: 1)</code>を足す書き方です。<em>flutter_local_notifications</em>の公式サンプルにも同じ形があるため、写した人は確認を。日本だけで配信していても、海外にいる利用者の端末で起こりえます。</p>
+            <p><a class="more" href="https://zenn.dev/hk_work/articles/flutter-daily-reminder-dst-calendar-day" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">FLUTTER</span><a href="https://zenn.dev/tiepviet/articles/habit-haven-04-local-notifications" target="_blank" rel="noopener noreferrer">Zenn · 12/23</a></p>
+            <h3 class="hd s"><a href="https://zenn.dev/tiepviet/articles/habit-haven-04-local-notifications" target="_blank" rel="noopener noreferrer">ローカル通知の3つの罠　hashCodeを通知IDにすると、再起動後に消せなくなる</a></h3>
+            <p>文字列の<code>hashCode</code>は起動のたびに変わりうるため、古い通知を取り消せません。安定したIDの作り方に加え、時間帯の名前の取り方、「許可・拒否」の2択では足りない権限の扱いまで、実装例つきで学べます。</p>
+            <p><a class="more" href="https://zenn.dev/tiepviet/articles/habit-haven-04-local-notifications" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">FLUTTER</span><a href="https://zenn.dev/hk_work/articles/health-log-app-not-medical-device-checks" target="_blank" rel="noopener noreferrer">Zenn · 12/22</a></p>
+            <h3 class="hd s"><a href="https://zenn.dev/hk_work/articles/health-log-app-not-medical-device-checks" target="_blank" rel="noopener noreferrer">血圧の記録アプリは医療機器に当たるのか　公開前に確かめたことと、文言をテストで縛る工夫</a></h3>
+            <p>「正常・異常」の判定や病名を出すと、医療機器に近づくというのが著者の整理です。健康系アプリを考えている人には、<strong>App Store</strong>の審査と厚労省の指針のどこを読むべきかが分かります。法的な助言ではない点には注意してください。</p>
+            <p><a class="more" href="https://zenn.dev/hk_work/articles/health-log-app-not-medical-device-checks" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">FLUTTER</span><a href="https://zenn.dev/hlabsworks/articles/9e3499f9757ff2" target="_blank" rel="noopener noreferrer">Zenn · 12/25</a></p>
+            <h3 class="hd s"><a href="https://zenn.dev/hlabsworks/articles/9e3499f9757ff2" target="_blank" rel="noopener noreferrer">Google Playで2週間インストール0　原因は設定ミスではなく「ページに人が来ていない」こと</a></h3>
+            <p>表示312回、掲載ページの訪問8人、インストール0人。数字を順に分けると、説明文を磨く前に人を呼ぶ必要があると見えてきます。タグの付け忘れや、既定の言語が日本語のままだった点は、自分のアプリでもすぐ点検できます。</p>
+            <p><a class="more" href="https://zenn.dev/hlabsworks/articles/9e3499f9757ff2" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">FLUTTER</span><a href="https://pub.dev/packages/a2ui_flutter/changelog" target="_blank" rel="noopener noreferrer">pub.dev · 12/22</a></p>
+            <h3 class="hd s"><a href="https://pub.dev/packages/a2ui_flutter/changelog" target="_blank" rel="noopener noreferrer">AIが画面を組み立てる「a2ui_flutter」0.8.0　土台のa2ui_coreも0.12.0への更新が必要</a></h3>
+            <p>1つ前の0.7.0では、標準の<code>material.dart</code>から独立パッケージ<em>material_ui</em>へ移りました。周辺のパッケージが新しいUIライブラリーに移り始めた例として、自分のアプリの移行時期を考える目安になります。</p>
+            <p><a class="more" href="https://pub.dev/packages/a2ui_flutter/changelog" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section class="men">
+        <h2 class="men-head"><span class="no"></span><span class="ttl">セキュリティ</span><span class="en">SECURITY</span></h2>
+        <div class="cols">
+          <article class="story top">
+            <p class="meta"><span class="cat">SECURITY</span><a href="https://b.hatena.ne.jp/entry/s/internet.watch.impress.co.jp/docs/news/2168096.html" target="_blank" rel="noopener noreferrer">はてなブックマーク · 15 users</a></p>
+            <h3 class="hd l"><a href="https://internet.watch.impress.co.jp/docs/news/2168096.html" target="_blank" rel="noopener noreferrer">マイナポータルに不正アクセス、約30万人分の情報が漏えいか　マイナンバー約9000人分、口座番号約1.1万人分も</a></h3>
+            <figure><img src="https://internet.watch.impress.co.jp/img/iw/list/2168/096/01.png" alt=""><figcaption>画像:INTERNET Watch</figcaption></figure>
+            <p>対象は自治体への電子申請などのデータで、<strong>申請を途中でやめたときの入力内容</strong>も含まれます。「送信していないから残っていない」とは限りません。対象者には<strong>デジタル庁</strong>が順次通知します。一部サービスは停止中のため、期限の近い手続きは申請先へ確認を。</p>
+            <p><a class="more" href="https://internet.watch.impress.co.jp/docs/news/2168096.html" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">SECURITY</span><a href="https://news.ycombinator.com/item?id=51043148" target="_blank" rel="noopener noreferrer">Hacker News · 24h, 434p, 130 comments</a></p>
+            <h3 class="hd"><a href="https://calif.io/research/airdrop" target="_blank" rel="noopener noreferrer">触らなくてもiPhoneを乗っ取れるAirDrop攻撃、研究者が実証　iOS 27.3.1で入口は修正済み</a></h3>
+            <p>受信を「連絡先のみ」にしていても、近くの攻撃者が持ち主になりすまし、PDFを自動で開かせられました。<strong>Apple</strong>の説明では通信の傍受とされていた欠陥が、別の攻撃にも使えた形です。後半の攻撃手法は詳細が伏せられています。年末年始の人混みに出る前に更新を。</p>
+            <p><a class="more" href="https://calif.io/research/airdrop" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+          <article class="story">
+            <p class="meta"><span class="cat">SECURITY</span><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener noreferrer">The Hacker News · 12/25</a></p>
+            <h3 class="hd"><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener noreferrer">Java開発キット「Temurin」の署名鍵が流出　配布先を書き換えた偽の情報が約4分間登録</a></h3>
+            <p>CIの秘密情報が公開ログに出てしまったことが発端です。本体の改ざんは確認されていませんが、<strong>Adoptium</strong>は点検のためダウンロードAPIを止めました。AndroidのビルドなどでCIから<em>Temurin</em>を取得している場合、急な失敗はこれが原因かもしれません。</p>
+            <p><a class="more" href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+        </div>
+      </section>
+
+  </main>
+
+  <div class="bottom">
+      <section class="side-box solo">
+        <h2 class="side-head">暮らし欄<small>CAREER</small></h2>
+          <article class="story">
+            <p class="meta"><span class="cat">CAREER</span><a href="https://b.hatena.ne.jp/entry/s/tubone-project24.xyz/2026/12/23/back-from-parental-leave-ai-coding/" target="_blank" rel="noopener noreferrer">はてなブックマーク · 263 users</a></p>
+            <h3 class="hd"><a href="https://tubone-project24.xyz/2026/12/23/back-from-parental-leave-ai-coding/" target="_blank" rel="noopener noreferrer">育休から戻ったら、誰も手でコードを書いていなかった　やる気を失ったエンジニアが見つけた次の役割</a></h3>
+            <p>仕様書を読む日々に成長を感じられず、趣味の開発までやめてしまった著者の記録です。立ち直るきっかけは、「速く作る」をAIに譲り、「安心して使えるようにする」を自分の仕事に据えたことでした。きれいな成功談ではなく、まだ途中だと書いているところに励まされます。</p>
+            <p><a class="more" href="https://tubone-project24.xyz/2026/12/23/back-from-parental-leave-ai-coding/" target="_blank" rel="noopener noreferrer">詳細を読む</a></p>
+          </article>
+      </section>
+
+      <section class="side-box quote">
+        <h2 class="side-head">きょうの名言<small>QUOTE</small></h2>
+        <div class="quote-body">
+          <blockquote>是非の初心忘るべからず。時々の初心忘るべからず。老後の初心忘るべからず。</blockquote>
+          <p class="who">世阿弥</p>
+        </div>
+        <p class="bio"><span class="cat">人物</span>父の観阿弥とともに、猿楽を能という芸術に高めた室町時代の能役者です。ここでいう「初心」は、始めたころの志ではなく、未熟だったときの芸を指します。若いころ、それぞれの年代、老いてからと、段階ごとに初めての未熟さがあり、それを忘れないことが芸を伸ばすと説きました。</p>
+        <p class="src">能役者・能作者、1363年頃〜1443年頃<br>出典:『花鏡』奥の段</p>
+      </section>
+  </div>
+
+  <footer class="okuzuke">
+    <p>Daily Dispatch は自動編集の個人用日刊紙です。</p>
+    <p>要約は各リンク先の元記事に基づきます。詳しくは元記事をご覧ください。</p>
+  </footer>
+</div>
+</body>
+</html>
